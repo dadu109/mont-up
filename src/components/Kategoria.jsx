@@ -8,19 +8,15 @@ import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { uslugi } from '../uslugi';
 import { storage } from '../firebase';
-const thumbnails = importAll(
-  require.context('../assets/thumbnails/', false, /\.(png|jpe?g|svg)$/)
-);
-
-function importAll(r) {
-  return r.keys().map(r);
-}
+const thumbnails = import.meta.glob('../assets/thumbnails/*.{png,jpg,jpeg,svg}', {
+  eager: true,
+  import: 'default',
+});
 
 function getThumbnail(title) {
-  const match = thumbnails.find((e) =>
-    e.includes(title.toLowerCase().replace(new RegExp(' ', 'g'), '-'))
-  );
-  return match;
+  const name = title.toLowerCase().replace(/ /g, '-');
+  const path = Object.keys(thumbnails).find((e) => e.includes(name));
+  return thumbnails[path];
 }
 
 const StyledLink = styled(Link)`

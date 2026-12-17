@@ -1,18 +1,22 @@
-const functions = require('firebase-functions');
+const { runWith } = require('firebase-functions/v1');
+const { defineSecret } = require('firebase-functions/params');
 const cors = require('cors')({ origin: true });
 const nodemailer = require('nodemailer');
 
-let transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-        user: functions.config().gmail.username,
-        pass: functions.config().gmail.password
-    }
-});
+const gmailUsername = defineSecret('GMAIL_USERNAME');
+const gmailPassword = defineSecret('GMAIL_PASSWORD');
 
-module.exports.sendMail = functions.https.onRequest((req, res) => {
+module.exports.sendMail = runWith({ secrets: [gmailUsername, gmailPassword] }).https.onRequest((req, res) => {
     cors(req, res, () => {
         console.log(req.body);
+
+        const transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: gmailUsername.value(),
+                pass: gmailPassword.value()
+            }
+        });
 
         const mailOptions = {
             from: req.body.email,
@@ -29,7 +33,7 @@ module.exports.sendMail = functions.https.onRequest((req, res) => {
             `
         };
 
-        return transporter.sendMail(mailOptions, (erro, info) => {
+        return transporter.sendMail(mailOptions, (erro) => {
             if (erro) {
                 return res.send(erro.toString());
             }

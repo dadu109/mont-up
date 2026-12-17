@@ -1,7 +1,7 @@
-import firebase from 'firebase/app';
-import 'firebase/auth';
-import 'firebase/functions';
-import 'firebase/storage';
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/auth';
+import 'firebase/compat/functions';
+import 'firebase/compat/storage';
 
 const config = {
   apiKey: 'AIzaSyBIUn3T4Ema4ZcnwmUL9dARZw3NhQiKZuA',
