@@ -3,7 +3,6 @@ import Home from './Home';
 import Uslugi from './Uslugi';
 import Cennik from './Cennik';
 import Kontakt from './Kontakt';
-import Onas from './Onas';
 import Kategoria from '../components/Kategoria';
 import { createGlobalStyle } from 'styled-components';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
@@ -41,9 +40,6 @@ const Root = () => {
           </Route>
           <Route exact path='/cennik'>
             <Cennik />
-          </Route>
-          <Route exact path='/o-nas'>
-            <Onas />
           </Route>
           <Route exact path='/kontakt'>
             <Kontakt />

@@ -7,7 +7,6 @@ import { useParams, Link } from 'react-router-dom';
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { uslugi } from '../uslugi';
-import { storage } from '../firebase';
 const thumbnails = import.meta.glob('../assets/thumbnails/*.{png,jpg,jpeg,svg}', {
   eager: true,
   import: 'default',
@@ -81,24 +80,8 @@ const StyledButton = styled(Button)`
 `;
 
 const Kategoria = () => {
-  const zdjecia = [];
   const { catId } = useParams();
   const cat = uslugi.find(({ id }) => id === catId);
-
-  const storeImage = async (e) => {
-    const refs = await storage
-      .ref(`zdjecia/${catId}`)
-      .listAll()
-      .then((e) => e.items);
-    refs.forEach((e) => {
-      e.getDownloadURL().then((zdj) => {
-        zdjecia.push(zdj);
-      });
-    });
-    console.log(zdjecia);
-  };
-
-  storeImage();
 
   return (
     <Container>

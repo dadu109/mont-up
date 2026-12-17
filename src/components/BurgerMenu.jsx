@@ -21,7 +21,7 @@ const StyledLink = styled(Link)`
     }
 `;
 
-const routes = ['/uslugi', '/cennik', '/o-nas', '/kontakt'];
+const routes = ['/uslugi', '/cennik', '/kontakt'];
 
 const config = { mass: 5, tension: 2000, friction: 200 };
 

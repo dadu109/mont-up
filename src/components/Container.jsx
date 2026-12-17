@@ -116,7 +116,6 @@ const Container = ({ children, title, primary, bigLogo }) => {
           <DesktopNav>
             <StyledNavLink to='/uslugi'>Usługi</StyledNavLink>
             <StyledNavLink to='/cennik'>Cennik</StyledNavLink>
-            <StyledNavLink to='/o-nas'>O nas</StyledNavLink>
             <StyledNavLink to='/kontakt'>
               <Button>Kontakt</Button>
             </StyledNavLink>
